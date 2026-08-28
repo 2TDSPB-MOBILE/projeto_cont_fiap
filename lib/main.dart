@@ -1,59 +1,90 @@
 import 'package:flutter/material.dart';
 
-void main(){
+void main() {
   runApp(MyApp());
 }
 
 //Widget personalizado
-class MyApp extends StatelessWidget{
+class MyApp extends StatelessWidget {
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return MaterialApp(
-      home: HomePage()
+      debugShowCheckedModeBanner: false, //Oculta o banner de debug
+      home: HomePage(),
     );
   }
 }
 
-class HomePage extends StatelessWidget{
-  //const HomePage({Key? key}):super(key:key);
-  void decrement(){
-    print("Decrementando...");
-  }
-
-  void increment(){
-    print("Incrementando...");
-  }
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context){
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  //Criando variavel para o contador na tela
+  int count = 0;
+
+  void decrement() {
+    setState((){
+      count--;
+    });
+    print("Valor do contador ${count}");
+  }
+
+  void increment() {
+    setState(()=>count++);
+    print("Valor do contador:${count}");
+  }
+
+  bool get isEmpty => count==0;
+  bool get isFull => count == 30;
+
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.green,
-         body: Container(
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage("assets/images/fiap_bg.png"),
-              fit: BoxFit.cover
-              )
+      appBar: AppBar(
+        backgroundColor: Colors.pink,
+        title: Text("Contador de Alunos",
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: Colors.white
+            ),
+        ),
+        centerTitle: true,
+      ),
+      backgroundColor: Colors.green,
+      body: Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assets/images/fiap_bg.png"),
+            fit: BoxFit.cover,
           ),
-          child: Column(
+        ),
+        child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Pode Entrar!",
+              isFull?"Lab lotado":"Pode entrar",
               style: TextStyle(
                 fontSize: 26,
-                color: Colors.black,
+                color: Colors.white,
                 fontWeight: FontWeight.w700,
               ),
             ),
-            Text("0", style: TextStyle(fontSize: 100, color: Colors.black)),
+            Text(
+              count.toString(),
+              style: TextStyle(fontSize: 100, color: Colors.white),
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 TextButton(
-                  onPressed: decrement,
+                  onPressed: isEmpty?null:decrement,
                   style: TextButton.styleFrom(
-                    backgroundColor: Colors.white,
+                    backgroundColor: isEmpty?Colors.white.withAlpha(90):Colors.white,
                     //padding: EdgeInsets.only(left: 32,right: 32)
                     fixedSize: Size(100, 20),
                   ),
@@ -63,9 +94,9 @@ class HomePage extends StatelessWidget{
                   ),
                 ),
                 TextButton(
-                  onPressed: increment,
+                  onPressed: isFull?null:increment,
                   style: TextButton.styleFrom(
-                    backgroundColor: Colors.white,
+                    backgroundColor: isFull?Colors.white.withAlpha(90):Colors.white,
                     fixedSize: Size(100, 20),
                   ),
                   child: Text(
@@ -76,9 +107,8 @@ class HomePage extends StatelessWidget{
               ],
             ),
           ],
-        ),  
         ),
-      );
-
+      ),
+    );
   }
 }
